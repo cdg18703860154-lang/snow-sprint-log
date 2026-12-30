@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snow Sprint Log · 2.5 km</title>
+<link rel="stylesheet" href="style.css">
+<script src="sprint.js" defer></script>
+<script src="ui.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <div class="eyebrow">2.5 km &nbsp; / &nbsp; Practice session</div>
+      <h1>Snow Sprint Log</h1>
+      <p>Compare clean runs in <a href="https://rave34.net/" target="_blank" rel="noopener noreferrer">RAVE 34 ↗</a> and count every restart.</p>
+    </div>
+    <div class="badge">Offline · Session only</div>
+  </header>
+  <form id="record" novalidate autocomplete="off">
+    <fieldset><legend>Car</legend><div id="cars"></div></fieldset>
+    <div class="inputs">
+      <div>
+        <label for="assist">Steering assist</label>
+        <input id="assist" list="setups" value="My setup" maxlength="32" required>
+        <datalist id="setups"></datalist>
+        <small>Use your own label for this setting.</small>
+      </div>
+      <div>
+        <label for="time">Finish time</label>
+        <input id="time" placeholder="1:52.37" aria-describedby="hint message" spellcheck="false">
+        <small id="hint">M:SS.hh · Leave blank for a restart.</small>
+      </div>
+      <div class="actions">
+        <button value="finish" type="submit">Add finish</button>
+        <button value="restart" type="submit" class="light">Log restart</button>
+      </div>
+    </div>
+    <p id="message" role="status"></p>
+  </form>
+  <section id="summary" aria-label="Current setup">
+    <h2 id="setup"></h2>
+    <dl>
+      <div><dt>Finishes / starts</dt><dd id="count"></dd></div>
+      <div><dt>Restarts</dt><dd id="restarts"></dd></div>
+      <div><dt>Finish rate</dt><dd id="rate"></dd></div>
+      <div><dt>Best time</dt><dd id="best"></dd></div>
+      <div><dt>Median time</dt><dd id="median"></dd></div>
+    </dl>
+    <small>Only finishes count toward best and median. Changing the car or assist label switches the summary.</small>
+  </section>
+  <section id="history">
+    <div class="bar"><h2>All attempts</h2><button type="button" id="undo" class="light" disabled>Undo last</button></div>
+    <p id="empty">Enter a finish time or log a restart to start your session.</p>
+    <ol id="runs" reversed></ol>
+  </section>
+  <footer>Session data stays in this tab. Reloading or closing it clears the log.</footer>
+</main>
+</body>
+</html>

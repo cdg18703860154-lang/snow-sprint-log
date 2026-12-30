@@ -1,0 +1,70 @@
+:root {
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #142945;
+  background: #ecf4f7;
+  --muted: #4b6277;
+  --edge: #cadbe4;
+  --blue: #075975;
+}
+* { box-sizing: border-box }
+body, h1, h2, p, ol, dd { margin: 0 }
+main { width: min(100% - 32px, 960px); margin: 30px auto }
+header, form, section { padding: clamp(18px, 3vw, 32px) }
+header, .bar, .actions, #cars { display: flex; align-items: center; gap: 10px }
+header, .bar { justify-content: space-between }
+header {
+  align-items: flex-start; flex-wrap: wrap; border-radius: 20px 20px 0 0;
+  color: white; background: linear-gradient(125deg,#112441 52%,#195473)
+}
+h1 { font-size: clamp(2rem, 6vw, 3.1rem); line-height: 1.13; margin: 10px 0; letter-spacing: -.045em }
+h2 { font-size: 1.15rem; line-height: 1.45; overflow-wrap: anywhere }
+header p { color: #dae9fa }
+header a { color: #ffda94; text-underline-offset: 3px }
+.badge { font-size: .78rem; color: #c5fff1; padding: 5px 12px; border: 1px solid #8dbebd; border-radius: 16px }
+.eyebrow, dt { text-transform: uppercase; letter-spacing: .095em; font-size: .74rem; font-weight: 720 }
+.eyebrow { color: #8de3f5 }
+form, section { background: #fff; border: 1px solid var(--edge) }
+form { padding-bottom: 12px; border-radius: 0 0 18px 18px }
+section { margin-top: 16px; border-radius: 18px }
+fieldset { border: none; padding: 0; margin: 0; min-width: 0 }
+legend, label { font-size: .92rem; font-weight: 660; padding: 0 }
+legend, .inputs label { display: block; margin-bottom: 7px }
+#cars { gap: 6px }
+#cars label { flex: 1; position: relative }
+#cars input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer }
+#cars span { display: block; background: #eff5f9; padding: 11px 0; text-align: center; border-radius: 8px }
+#cars input:checked + span { background: #142945; color: white; box-shadow: inset 0 -4px #ffbb5d }
+#cars input:focus-visible + span, :focus-visible { outline: 3px solid #0382af; outline-offset: 3px }
+.inputs { display: grid; grid-template-columns: 1fr 1fr auto; gap: 14px; margin-top: 20px }
+.inputs input, button { font: inherit; border: 1px solid #aac2d0; border-radius: 9px; color: inherit; min-height: 44px; padding: 8px 12px }
+.inputs input { width: 100%; min-width: 0 }
+button { color: white; background: var(--blue); font-size: .92rem; font-weight: 700; border-color: transparent; cursor: pointer }
+button:hover:enabled { filter: brightness(.88) }
+.light { background: white; border-color: #aac2d0; color: var(--blue) }
+button:disabled { color: #667b8a; cursor: default; background: #f1f6f9 }
+.actions { align-self: start; padding-top: 29px }
+small, footer, #empty:not([hidden]), li span { display: block; color: var(--muted); margin-top: 6px; font-size: .85rem }
+#message { min-height: 1.6em; color: #88380c; font-size: .9rem; margin-top: 6px }
+dl { display: grid; grid-template-columns: repeat(5,1fr); gap: 16px; margin: 16px 0 }
+dt { color: var(--muted) }
+dd, strong { font-variant-numeric: tabular-nums }
+dd { font-size: clamp(1.3rem,2.6vw,1.65rem); font-weight: 730; letter-spacing: -.035em }
+#best { color: #006c61 }
+ol { padding: 0; max-height: 42vh; overflow: auto }
+li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; border-top: 1px solid var(--edge); gap: 14px }
+li:first-child { margin-top: 12px }
+li button { color: var(--blue); text-align: left; padding: 6px; background: transparent; overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 3px }
+li span { margin: 0 }
+footer { text-align: center; margin: 18px 0 }
+@media (max-width: 805px) {
+  .inputs, dl { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .actions { grid-column: 1 / -1; padding-top: 0 }
+  .actions button { flex: 1 }
+}
+@media (max-width: 500px) {
+  main { margin: 12px auto; width: calc(100% - 18px) }
+  .inputs { grid-template-columns: 1fr }
+  .actions button { padding: 6px }
+  #cars { gap: 4px }
+  dt { font-size: .67rem }
+}
