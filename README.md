@@ -1,6 +1,6 @@
 # Snow Sprint Log
 
-A manual practice log for the five-car edition of RAVE 34. Keep the files together and open index.html in a browser. No installation, server or game connection is required. The game link in the header is optional.
+A manual practice log for the five-car edition of [RAVE 34](https://rave34.net/). Keep the files together and open index.html in a browser. No installation, server or game connection is required. The game link in the header is optional.
 
 1. Pick a car and give the steering assist setting a label of up to 32 characters. Change the default “My setup” if you plan to compare settings.
 2. Enter a positive finish time like 1:52.37 and choose **Add finish**. Use one to three digits for minutes and two for seconds (00–59). The optional fraction accepts one or two digits with a dot or comma.
